@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fa;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #000000, #320d51);
+  color: white;
+  display: flex;
+  justify-content: flex-start;   /* top */
+  align-items: flex-start;       /* left */
+  padding: 60px;
+}
+
+.left h1 {
+  font-size: 42px;
+}
+
+.left p {
+  max-width: 400px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+/* LEFT INFO SECTION FIX */
+.wrapper {
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #79c0ff;
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+}
+
+.features {
+  margin-top: 20px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+
+.features.open {
+  max-height: 1000px;
+}
+
+.feature {
+  margin-bottom: 20px;
+}
+
+.feature-title {
+  font-weight: bold;
+}
+
+.check {
+  color: #3fb950;
+  margin-right: 8px;
+}
+
+/* RIGHT PANEL */
+.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.error {
+    color: #cf222e;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+/* TEXT */
+h2 {
+  margin: 0 0 10px;
+}
+
+.small {
+  font-size: 14px;
+  color: #57606a;
+}
+
+.small a {
+  color: #0969da;
+  text-decoration: none;
+}
+
+/* BUTTONS */
+.social-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.social-btn:hover {
+  background: #f3f4f6;
+}
+
+/* FORM */
+.form-group {
+  margin-top: 14px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0969da;
+}
+input:invalid {
+    border-color: #cf222e;
+}
+/* SUBMIT */
+.submit {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2da44e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #218b42;
+}
+
+/* DIVIDER */
+.divider {
+  text-align: center;
+  margin: 18px 0;
+  color: #57606a;
+  font-size: 13px;
+}
+</style>
+</head>
+<script>
+function toggleFeatures() {
+  const features = document.getElementById("features");
+  const arrow = document.getElementById("arrow");
+
+  features.classList.toggle("open");
+
+  if (features.classList.contains("open")) {
+    arrow.style.transform = "rotate(180deg)";
+  } else {
+    arrow.style.transform = "rotate(0deg)";
+  }
+}
+</script>
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+   <div class="wrapper">
+  <h1>Create your free account</h1>
+  <p class="subtitle">
+    Explore GitHub’s core features for individuals and organizations.
+  </p>
+
+  <!-- CLICK HERE -->
+  <div class="toggle" onclick="toggleFeatures()">
+    <span class="arrow" id="arrow">▼</span>
+    <span>See what's included</span>
+  </div>
+
+  <!-- HIDDEN CONTENT -->
+  <div class="features" id="features">
+
+    <div class="feature">
+      <div><span class="check">✔</span><span class="feature-title">Access to GitHub Copilot</span></div>
+      <p>Increase your productivity and accelerate software development.</p>
+    </div>
+
+    <div class="feature">
+      <div><span class="check">✔</span><span class="feature-title">Unlimited repositories</span></div>
+      <p>Collaborate securely on public and private projects.</p>
+    </div>
+
+    <div class="feature">
+      <div><span class="check">✔</span><span class="feature-title">Integrated code reviews</span></div>
+      <p>Boost code quality with built-in review tools.</p>
+    </div>
+
+    <div class="feature">
+      <div><span class="check">✔</span><span class="feature-title">Automated workflows</span></div>
+      <p>Save time with CI/CD integrations and GitHub Actions.</p>
+    </div>
+
+    <div class="feature">
+      <div><span class="check">✔</span><span class="feature-title">Community support</span></div>
+      <p>Connect with developers worldwide for instant feedback.</p>
+    </div>
+
+  </div>
+</div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right">
+    <div class="card">
+
+      <p class="small">Already have an account? <a href="Github_acc.html">Sign in</a></p>
+      <h2>Create your account</h2>
+
+      <button class="social-btn"><img src="Logo-google-icon-PNG.png" width="20" style="vertical-align: middle;">Continue with Google</button>
+      <button class="social-btn"><img src="png-apple-logo-9711.png" width="20" style="vertical-align: middle;">Continue with Apple</button>
+
+      <div class="divider">──────────────── OR ────────────────</div>
+
+      <form>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Password" required>
+        </div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" placeholder="Username" required>
+        </div>
+
+        <button class="submit">Create account</button>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
